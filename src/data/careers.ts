@@ -305,6 +305,506 @@ const baseCareers: Omit<Career, 'trend' | 'barriers' | 'transferable' | 'reverse
     tools: ['AI Agent'],
     matchReason: '若你稳定与逻辑动机突出、接受重复流程，可作为稳妥备选。',
     risk: '与高创造欲画像冲突，长期可能感到枯燥。'
+  },
+  {
+    id: 'psychological_counselor',
+    name: '心理咨询师',
+    category: '心理 / 助人',
+    tier: 2,
+    ideal: {
+      riasec: { S: 8, I: 7, A: 5, E: 4, C: 3, R: 2 },
+      abilities: { communication: 8, research: 7, logic: 6, creativity: 5 },
+      values: { meaning: 8, growth: 7, balance: 7 },
+      workStyle: { teamwork: 6, longterm: 5, research: 5 }
+    },
+    reality: {
+      minEdu: '本科心理学 / 咨询相关，二级心理咨询师证书为加分项',
+      cities: ['北京', '上海', '深圳', '杭州', '广州', '成都'],
+      incomeRange: '6k–20k / 月（机构），独立执业差异大',
+      intensity: '中高（情绪劳动）',
+      aiImpact: 'AI 辅助资料与初筛，但深度共情与干预仍需人',
+      future: '心理健康需求持续增长，向资深咨询师 / 督导发展'
+    },
+    coreSkills: ['倾听', '共情', '沟通', '研究', '觉察', '边界感'],
+    entry: '心理学本科 + 咨询培训 + 实习督导',
+    tools: ['AI Agent'],
+    matchReason: '你具备较强的人际敏感度与研究倾向，适合在深度关系中帮助他人探索自我。',
+    risk: '情绪劳动强度高，需警惕共情疲劳与自我耗竭。'
+  },
+  {
+    id: 'educator',
+    name: '教育工作者 / 教师',
+    category: '教育 / 育人',
+    tier: 2,
+    ideal: {
+      riasec: { S: 8, E: 7, I: 5, A: 4, C: 3, R: 2 },
+      abilities: { communication: 8, execution: 7, research: 6, creativity: 5 },
+      values: { meaning: 8, stability: 7, growth: 6 },
+      workStyle: { teamwork: 7, deadline: 6, longterm: 5 }
+    },
+    reality: {
+      minEdu: '本科师范 / 教育相关，教师资格证',
+      cities: ['全国各城市'],
+      incomeRange: '5k–15k / 月（体制内），市场化机构差异大',
+      intensity: '中高',
+      aiImpact: 'AI 辅助备课与个性化学习，课堂管理与情感连接不可替代',
+      future: '教育数字化转型，向教学管理 / 课程研发发展'
+    },
+    coreSkills: ['沟通', '表达', '执行', '组织', '耐心', '课程设计'],
+    entry: '师范本科 + 教资 + 实习',
+    tools: ['AI Agent', '在线教学平台'],
+    matchReason: '你在沟通与执行上表现均衡，且重视意义与稳定，适合长期育人工作。',
+    risk: '体制内晋升慢、市场化机构 KPI 压力大，需评估具体环境。'
+  },
+  {
+    id: 'management_consultant',
+    name: '管理咨询顾问',
+    category: '咨询 / 商业',
+    tier: 1,
+    ideal: {
+      riasec: { I: 8, E: 7, C: 6, S: 4, A: 3, R: 2 },
+      abilities: { logic: 8, research: 8, communication: 7, business: 7 },
+      values: { income: 8, growth: 8, prestige: 7 },
+      workStyle: { logic: 7, teamwork: 7, deadline: 6 }
+    },
+    reality: {
+      minEdu: '本科 / 研究生，商科或复合背景',
+      cities: ['北京', '上海', '深圳', '广州', '成都'],
+      incomeRange: '15k–50k+ / 月（Tier1 更高）',
+      intensity: '高（出差频繁）',
+      aiImpact: 'AI 加速行业研究与数据处理，洞察与交付能力更稀缺',
+      future: '向项目经理 / 合伙人或行业专家发展'
+    },
+    coreSkills: ['逻辑', '研究', '沟通', '商业', '结构化思维', '抗压'],
+    entry: '本科 / 研究生 + 实习 + 案例面试',
+    tools: ['AI Agent', 'PPT', '行业数据库'],
+    matchReason: '你在逻辑、研究与沟通上均表现突出，且追求高成长与高收入，适合高强度咨询工作。',
+    risk: '强度极高、出差多，需评估是否接受牺牲生活质量。'
+  },
+  {
+    id: 'software_engineer',
+    name: '软件工程师',
+    category: '技术 / 互联网',
+    tier: 1,
+    ideal: {
+      riasec: { I: 8, R: 7, C: 6, A: 3, E: 3, S: 2 },
+      abilities: { logic: 8, tech: 8, execution: 8, research: 6 },
+      values: { growth: 8, income: 7, stability: 7 },
+      workStyle: { logic: 8, solo: 6, longterm: 6 }
+    },
+    reality: {
+      minEdu: '本科计算机 / 软件相关，自学路径也可行',
+      cities: ['北京', '上海', '深圳', '杭州', '广州', '成都', '远程'],
+      incomeRange: '15k–50k+ / 月',
+      intensity: '中高',
+      aiImpact: 'AI 辅助编码与调试，系统设计与业务理解更关键',
+      future: 'AI 时代持续进化，向架构师 / 技术管理发展'
+    },
+    coreSkills: ['逻辑', '技术', '执行', '系统思维', '学习能力'],
+    entry: '本科 CS + 项目 + 算法；或训练营 / 自学路径',
+    tools: ['AI Agent', 'GitHub', 'VS Code', '云平台'],
+    matchReason: '你具备强逻辑与技术学习倾向，且重视成长与稳定，适合工程化问题解决。',
+    risk: '技术迭代快、需持续学习，长期伏案可能影响健康。'
+  },
+  {
+    id: 'securities_sales',
+    name: '证券 / 金融销售',
+    category: '金融 / 销售',
+    tier: 2,
+    ideal: {
+      riasec: { E: 8, S: 6, C: 5, I: 4, A: 2, R: 2 },
+      abilities: { communication: 8, business: 7, execution: 7 },
+      values: { income: 8, prestige: 7, growth: 6 },
+      workStyle: { teamwork: 6, deadline: 6, feedback: 5 }
+    },
+    reality: {
+      minEdu: '本科金融 / 经济相关，证券从业资格',
+      cities: ['北京', '上海', '深圳', '广州'],
+      incomeRange: '底薪 8k–15k，提成差异极大',
+      intensity: '中高（随市场波动）',
+      aiImpact: 'AI 辅助客户分析与产品匹配，信任关系仍需人维护',
+      future: '向资深客户经理 / 投资顾问发展'
+    },
+    coreSkills: ['沟通', '商业', '执行', '市场敏感度', '客户关系'],
+    entry: '本科 + 证券从业 + 销售实习',
+    tools: ['AI Agent', '行情终端', 'CRM'],
+    matchReason: '你在沟通与商业上表现突出，且追求高收入与声望，适合结果驱动的金融销售。',
+    risk: '收入高度依赖市场与个人业绩，波动大、淘汰率高。'
+  },
+  {
+    id: 'finance_manager',
+    name: '金融管理 / 投资',
+    category: '金融 / 管理',
+    tier: 1,
+    ideal: {
+      riasec: { I: 8, C: 7, E: 6, S: 4, A: 3, R: 3 },
+      abilities: { logic: 8, business: 8, research: 7 },
+      values: { income: 8, stability: 7, prestige: 6 },
+      workStyle: { logic: 7, research: 6, deadline: 5 }
+    },
+    reality: {
+      minEdu: '本科金融 / 会计 / 经济相关，CFA / CPA 加分',
+      cities: ['北京', '上海', '深圳', '广州', '杭州'],
+      incomeRange: '15k–40k+ / 月',
+      intensity: '中高',
+      aiImpact: 'AI 加速数据分析与建模，决策与风控仍需人判断',
+      future: '向投资经理 / 财务总监 / 风控负责人发展'
+    },
+    coreSkills: ['逻辑', '商业', '研究', '数据', '风控', '决策'],
+    entry: '本科金融 + 证书 + 实习',
+    tools: ['AI Agent', 'Wind', 'Bloomberg', 'Excel'],
+    matchReason: '你逻辑与商业思维突出，且追求稳定高收入，适合需要深度分析的金融管理岗位。',
+    risk: '市场风险与合规要求高，需持续学习与考证。'
+  },
+  {
+    id: 'sports_professional',
+    name: '体育行业',
+    category: '体育 / 运动',
+    tier: 2,
+    ideal: {
+      riasec: { R: 8, S: 7, E: 6, I: 3, C: 2, A: 2 },
+      abilities: { execution: 8, communication: 7 },
+      values: { interest: 8, freedom: 7, balance: 7 },
+      workStyle: { teamwork: 7, deadline: 6, feedback: 6 }
+    },
+    reality: {
+      minEdu: '本科体育 / 运动相关，专项技能证书',
+      cities: ['北京', '上海', '广州', '深圳', '成都', '各体育城市'],
+      incomeRange: '6k–30k+ / 月（因项目与级别差异大）',
+      intensity: '高（体能）',
+      aiImpact: 'AI 辅助训练分析与 Injury 预防，实际训练与教学仍需人',
+      future: '向教练 / 体育管理 / 运动康复方向发展'
+    },
+    coreSkills: ['执行', '沟通', '团队合作', '专项技能', '抗压'],
+    entry: '体育本科 / 专项证书 + 实习',
+    tools: ['运动追踪', 'AI Agent'],
+    matchReason: '你在执行与团队协作上表现突出，且重视兴趣与自由，适合体育相关工作。',
+    risk: '职业生命周期短、收入不稳定，需规划退役后发展。'
+  },
+  {
+    id: 'tourism_professional',
+    name: '旅游行业',
+    category: '旅游 / 服务',
+    tier: 2,
+    ideal: {
+      riasec: { S: 8, E: 7, R: 6, A: 4, C: 3, I: 2 },
+      abilities: { communication: 8, execution: 7, research: 5 },
+      values: { freedom: 8, meaning: 7, balance: 6 },
+      workStyle: { teamwork: 6, feedback: 5, deadline: 5 }
+    },
+    reality: {
+      minEdu: '本科旅游管理 / 酒店管理相关',
+      cities: ['各旅游城市', '远程'],
+      incomeRange: '5k–18k / 月',
+      intensity: '中高（季节性波动）',
+      aiImpact: 'AI 辅助行程规划与客户匹配，体验与服务仍需人',
+      future: '向产品经理 / 目的地营销 / 文旅策划发展'
+    },
+    coreSkills: ['沟通', '执行', '组织', '文化感知', '服务意识'],
+    entry: '旅游 / 酒店本科 + 实习',
+    tools: ['AI Agent', '预订平台', 'CRM'],
+    matchReason: '你在沟通与执行上均衡，且向往自由与文化体验，适合旅游行业。',
+    risk: '受经济与政策波动影响大、节假日无休。'
+  },
+  {
+    id: 'pet_professional',
+    name: '宠物行业',
+    category: '宠物 / 服务',
+    tier: 2,
+    ideal: {
+      riasec: { S: 8, R: 7, E: 6, I: 4, A: 3, C: 2 },
+      abilities: { communication: 7, execution: 7, research: 6 },
+      values: { meaning: 8, balance: 7, stability: 6 },
+      workStyle: { teamwork: 5, longterm: 5, feedback: 5 }
+    },
+    reality: {
+      minEdu: '本科动物医学 / 宠物相关，或行业培训证书',
+      cities: ['北京', '上海', '深圳', '广州', '成都', '杭州'],
+      incomeRange: '5k–15k / 月（门店），自营差异大',
+      intensity: '中',
+      aiImpact: 'AI 辅助健康监测与客户管理，照护与诊断仍需人',
+      future: '向店长 / 宠物医生 / 自营门店发展'
+    },
+    coreSkills: ['沟通', '执行', '观察力', '动物护理', '客户服务'],
+    entry: '动物医学相关 + 实习 / 培训证书',
+    tools: ['AI Agent', '宠物健康监测'],
+    matchReason: '你在人际沟通与执行上均衡，且重视意义与平衡，适合宠物服务行业。',
+    risk: '薪资普遍偏低、需亲力亲为，创业成功率不高。'
+  },
+  {
+    id: 'lawyer',
+    name: '律师',
+    category: '法律 / 专业',
+    tier: 3,
+    ideal: {
+      riasec: { I: 8, E: 7, C: 7, S: 5, A: 3, R: 2 },
+      abilities: { logic: 8, communication: 8, research: 8 },
+      values: { income: 8, prestige: 8, growth: 7 },
+      workStyle: { logic: 8, research: 7, deadline: 6 }
+    },
+    reality: {
+      minEdu: '本科法学，法律职业资格证（法考）',
+      cities: ['北京', '上海', '深圳', '广州', '成都'],
+      incomeRange: '8k–50k+ / 月（合伙人更高）',
+      intensity: '高',
+      aiImpact: 'AI 加速法律检索与文书起草，出庭与策略仍需人',
+      future: '向资深律师 / 合伙人 / 法务总监发展'
+    },
+    coreSkills: ['逻辑', '研究', '沟通', '文书', '辩论', '抗压'],
+    entry: '法学本科 + 法考 + 实习',
+    tools: ['AI Agent', '法律数据库', '文书工具'],
+    matchReason: '你逻辑与沟通能力突出，且追求声望与成长，适合需要深度思辨的法律工作。',
+    risk: '前几年收入低、成长慢，案源与晋升高度依赖个人能力。'
+  },
+  {
+    id: 'medical_doctor',
+    name: '医生 / 医疗行业',
+    category: '医疗 / 专业',
+    tier: 3,
+    ideal: {
+      riasec: { I: 8, R: 7, S: 7, C: 6, A: 2, E: 3 },
+      abilities: { logic: 8, research: 7, communication: 7, execution: 8 },
+      values: { meaning: 8, prestige: 7, stability: 7 },
+      workStyle: { logic: 7, longterm: 6, teamwork: 6 }
+    },
+    reality: {
+      minEdu: '临床医学生（5+3 年制），规培 + 执业医师证',
+      cities: ['全国各医院所在城市'],
+      incomeRange: '规培 3k–8k，执业后 10k–30k+',
+      intensity: '高（责任重大）',
+      aiImpact: 'AI 辅助诊断与影像分析，医患沟通与最终决策仍需人',
+      future: '向专科医生 / 科室主任 / 医学研究发展'
+    },
+    coreSkills: ['逻辑', '研究', '沟通', '执行', '抗压', '学习能力'],
+    entry: '临床医学本硕博 + 规培 + 执业医师考试',
+    tools: ['AI Agent', '医疗信息化系统'],
+    matchReason: '你在逻辑、研究与沟通上均衡，且重视意义与稳定，适合长期医疗职业发展。',
+    risk: '培养周期长、工作强度高、医患关系复杂，需谨慎评估。'
+  },
+  {
+    id: 'hr_professional',
+    name: '人力资源 / 组织发展',
+    category: 'HR / 组织',
+    tier: 2,
+    ideal: {
+      riasec: { S: 8, E: 7, C: 5, I: 4, A: 3, R: 2 },
+      abilities: { communication: 8, business: 6, research: 5 },
+      values: { balance: 8, stability: 7, meaning: 6 },
+      workStyle: { teamwork: 7, feedback: 6, deadline: 5 }
+    },
+    reality: {
+      minEdu: '本科人力资源 / 心理 / 管理相关',
+      cities: ['北京', '上海', '深圳', '杭州', '广州'],
+      incomeRange: '8k–25k / 月',
+      intensity: '中',
+      aiImpact: 'AI 辅助招聘筛选与数据分析，组织判断与文化建设不可替代',
+      future: '向 HRBP / 组织发展负责人 / 人力总监发展'
+    },
+    coreSkills: ['沟通', '组织', '研究', '洞察', '协调', ' business'],
+    entry: '本科 HR / 心理 + 实习',
+    tools: ['AI Agent', 'HR 系统'],
+    matchReason: '你在沟通与组织协调上表现突出，且重视平衡与稳定，适合组织类岗位。',
+    risk: '容易陷入行政事务，需主动向业务伙伴角色转型。'
+  },
+  {
+    id: 'social_worker',
+    name: '社会工作者 / NGO',
+    category: '公益 / 社会',
+    tier: 2,
+    ideal: {
+      riasec: { S: 8, I: 7, A: 6, E: 4, C: 2, R: 2 },
+      abilities: { communication: 8, research: 7, creativity: 6 },
+      values: { meaning: 8, freedom: 7, balance: 6 },
+      workStyle: { teamwork: 6, research: 5, longterm: 5 }
+    },
+    reality: {
+      minEdu: '本科社工 / 心理 / 公共政策相关',
+      cities: ['北京', '上海', '广州', '深圳', '成都', '各地 NGO 集中城市'],
+      incomeRange: '4k–12k / 月（NGO），体制内略高',
+      intensity: '中高（情感消耗）',
+      aiImpact: 'AI 辅助项目管理与数据可视化，一线服务仍需人',
+      future: '向项目负责人 / 政策倡导 / 社会企业发展'
+    },
+    coreSkills: ['沟通', '研究', '创意', '共情', '资源整合'],
+    entry: '社工本科 + 实习 / NGO 经验',
+    tools: ['AI Agent'],
+    matchReason: '你重视意义与自由，且具备人际敏感度与研究能力，适合公益与社会服务领域。',
+    risk: '收入低、资源有限，需有长期情怀与自我滋养能力。'
+  },
+  {
+    id: 'industrial_engineer',
+    name: '机械 / 工业工程师',
+    category: '工程 / 制造',
+    tier: 2,
+    ideal: {
+      riasec: { R: 8, I: 7, C: 6, A: 3, E: 3, S: 3 },
+      abilities: { logic: 8, tech: 8, execution: 7, spatial: 7 },
+      values: { stability: 8, income: 7, growth: 7 },
+      workStyle: { logic: 7, longterm: 6, solo: 5 }
+    },
+    reality: {
+      minEdu: '本科机械 / 工业工程 / 自动化相关',
+      cities: ['各制造业集中城市'],
+      incomeRange: '8k–25k / 月',
+      intensity: '中',
+      aiImpact: 'AI 辅助设计与仿真，系统集成与现场问题仍需人',
+      future: '向技术负责人 / 工业工程师 / 智能制造方向发展'
+    },
+    coreSkills: ['逻辑', '技术', '执行', '空间', '系统思维'],
+    entry: '工科本科 + 实习',
+    tools: ['AI Agent', 'CAD', '仿真软件'],
+    matchReason: '你逻辑与技术学习倾向突出，且追求稳定成长，适合工程类岗位。',
+    risk: '行业周期波动，部分岗位工作环境较辛苦。'
+  },
+  {
+    id: 'chef_restaurant',
+    name: '厨师 / 餐饮管理',
+    category: '餐饮 / 服务',
+    tier: 2,
+    ideal: {
+      riasec: { R: 8, E: 6, S: 6, A: 6, C: 3, I: 2 },
+      abilities: { execution: 8, creativity: 7, aesthetic: 7, business: 6 },
+      values: { freedom: 7, balance: 6, meaning: 6 },
+      workStyle: { teamwork: 7, deadline: 6, feedback: 5 }
+    },
+    reality: {
+      minEdu: '无硬性学历要求，烹饪学校 / 学徒路径',
+      cities: ['各城市'],
+      incomeRange: '5k–20k / 月（厨师），管理岗更高',
+      intensity: '高（体力 + 时间不规律）',
+      aiImpact: 'AI 辅助菜单设计与成本管理，烹饪技艺与门店运营不可替代',
+      future: '向主厨 / 餐厅经理 / 自营品牌发展'
+    },
+    coreSkills: ['执行', '创意', '品味', '管理', '团队合作'],
+    entry: '烹饪学校 / 学徒 + 实际经验',
+    tools: ['AI Agent'],
+    matchReason: '你在执行与创意上均衡，且重视自由与体验，适合餐饮行业。',
+    risk: '工作强度大、时间不规律、行业利润薄。'
+  },
+  {
+    id: 'photographer',
+    name: '摄影师',
+    category: '影像 / 创意',
+    tier: 2,
+    ideal: {
+      riasec: { A: 8, R: 6, E: 6, S: 3, C: 2, I: 4 },
+      abilities: { visual: 8, aesthetic: 8, creativity: 7, story: 6 },
+      values: { freedom: 8, interest: 8, balance: 6 },
+      workStyle: { visual: 7, solo: 6, concept: 5 }
+    },
+    reality: {
+      minEdu: '无硬性要求，科班 / 自学 / 学徒均可',
+      cities: ['北京', '上海', '深圳', '广州', '成都'],
+      incomeRange: '6k–30k+ / 月（自由职业波动大）',
+      intensity: '中高（项目制）',
+      aiImpact: 'AI 辅助修图与创意生成，个人风格与现场把控仍稀缺',
+      future: '向摄影总监 / 创意导演 / 个人 IP 发展'
+    },
+    coreSkills: ['视觉', '审美', '创意', '故事', '沟通', '器材'],
+    entry: '作品集 + 实习 / 学徒',
+    tools: ['Photoshop', 'Lightroom', 'Midjourney', 'AI Agent'],
+    matchReason: '你视觉审美与创造力突出，且向往自由，适合影像创作类工作。',
+    risk: '收入不稳定、竞争激烈，需持续打造个人风格。'
+  },
+  {
+    id: 'translator',
+    name: '翻译 / 本地化',
+    category: '语言 / 文化',
+    tier: 2,
+    ideal: {
+      riasec: { S: 6, I: 7, A: 6, E: 3, C: 3, R: 2 },
+      abilities: { communication: 8, research: 6, creativity: 6 },
+      values: { freedom: 8, balance: 7, growth: 6 },
+      workStyle: { solo: 7, longterm: 6, research: 5 }
+    },
+    reality: {
+      minEdu: '本科语言 / 翻译相关，翻译证书加分',
+      cities: ['北京', '上海', '深圳', '广州', '远程'],
+      incomeRange: '6k–20k / 月（全职），自由译员按项目计',
+      intensity: '中',
+      aiImpact: 'AI 辅助初译与术语管理，文化适配与把关仍需人',
+      future: '向高级译审 / 本地化经理 / 自由译者发展'
+    },
+    coreSkills: ['沟通', '语言', '文化', '研究', '细致', '表达'],
+    entry: '语言本科 + 实习 / 证书',
+    tools: ['AI Agent', 'CAT 工具', '词典'],
+    matchReason: '你在语言与研究上表现突出，且重视自由与平衡，适合翻译与本地化工作。',
+    risk: '基础翻译收入低、竞争激烈，需深耕专业领域。'
+  },
+  {
+    id: 'game_designer',
+    name: '游戏策划 / 开发',
+    category: '游戏 / 创意',
+    tier: 2,
+    ideal: {
+      riasec: { A: 8, I: 7, E: 6, R: 6, C: 4, S: 3 },
+      abilities: { creativity: 8, concept: 8, logic: 7, communication: 7 },
+      values: { interest: 8, growth: 7, freedom: 6 },
+      workStyle: { concept: 7, teamwork: 6, logic: 6 }
+    },
+    reality: {
+      minEdu: '本科，游戏 / 计算机 / 设计相关',
+      cities: ['深圳', '广州', '上海', '北京', '成都', '杭州'],
+      incomeRange: '12k–40k+ / 月',
+      intensity: '高（项目制加班）',
+      aiImpact: 'AI 辅助内容生成与数值调试，核心玩法设计与体验判断不可替代',
+      future: '向主策划 / 制作人 / 独立游戏开发者发展'
+    },
+    coreSkills: ['创意', '概念', '逻辑', '沟通', '系统设计', '审美'],
+    entry: '本科 + 游戏作品 / Demo + 实习',
+    tools: ['AI Agent', 'Unity', 'Unreal', '游戏引擎'],
+    matchReason: '你在创意与概念上表现突出，且热爱游戏，适合需要系统思维的游戏策划。',
+    risk: '行业加班文化普遍、项目周期长，需评估抗压能力。'
+  },
+  {
+    id: 'urban_planner',
+    name: '城市规划师',
+    category: '规划 / 空间',
+    tier: 2,
+    ideal: {
+      riasec: { I: 7, R: 7, A: 6, C: 6, E: 3, S: 4 },
+      abilities: { logic: 7, spatial: 8, research: 7, concept: 6 },
+      values: { meaning: 8, growth: 7, stability: 7 },
+      workStyle: { logic: 7, research: 6, longterm: 6 }
+    },
+    reality: {
+      minEdu: '本科城乡规划 / 建筑 / 地理相关，注册规划师加分',
+      cities: ['北京', '上海', '广州', '深圳', '成都', '杭州'],
+      incomeRange: '8k–25k / 月',
+      intensity: '中',
+      aiImpact: 'AI 辅助数据分析与方案模拟，城市洞察与利益协调仍需人',
+      future: '向注册规划师 / 规划总监 / 城市研究方向发展'
+    },
+    coreSkills: ['空间', '逻辑', '研究', '概念', '协调', '表达'],
+    entry: '规划本科 + 实习 + 作品集',
+    tools: ['AI Agent', 'GIS', 'CAD', '规划软件'],
+    matchReason: '你在空间与逻辑上表现均衡，且重视意义与稳定，适合长期城市规划工作。',
+    risk: '行业受政策影响大、周期长，需评估耐心与资源。'
+  },
+  {
+    id: 'product_operator',
+    name: '产品运营 / 增长',
+    category: '产品 / 增长',
+    tier: 2,
+    ideal: {
+      riasec: { E: 8, S: 7, I: 6, C: 5, A: 3, R: 2 },
+      abilities: { communication: 8, business: 8, execution: 7, research: 5 },
+      values: { income: 8, growth: 8, prestige: 6 },
+      workStyle: { teamwork: 7, deadline: 6, feedback: 6 }
+    },
+    reality: {
+      minEdu: '本科，专业不限',
+      cities: ['北京', '上海', '深圳', '杭州', '广州'],
+      incomeRange: '10k–30k / 月',
+      intensity: '中高',
+      aiImpact: 'AI 辅助用户分析与自动化运营，策略与创意仍需人',
+      future: '向运营负责人 / 增长负责人 / 产品经理发展'
+    },
+    coreSkills: ['沟通', '商业', '执行', '数据', '创意', '用户思维'],
+    entry: '本科 + 运营实习 / 项目经验',
+    tools: ['AI Agent', '数据分析工具', '运营平台'],
+    matchReason: '你在沟通与商业思维上表现突出，且追求快速成长与收入，适合产品运营。',
+    risk: 'KPI 压力大、节奏快，需评估抗压与持续学习能力。'
   }
 ]
 
